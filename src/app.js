@@ -1,0 +1,78 @@
+require("dotenv").config();
+const express = require("express");
+const cookieParser = require("cookie-parser");
+const morgan = require("morgan");
+const swaggerJsdoc = require("swagger-jsdoc");
+const swaggerUi = require("swagger-ui-express");
+const router = require('./router/index');
+const frontend = require('./router/frontend');
+const logger = require('./utils/logger'); // Import Winston logger
+const app = express();
+const port = process.env.PORT || 3000;
+
+app.use(morgan('combined', {
+    stream: {
+        write: (message) => {
+            logger.info({
+                message: message.trim(), // Trim the raw Morgan message
+                timestamp: new Date().toISOString(),
+                type: "HTTP_LOG" // Add a custom field to differentiate logs
+            });
+        }
+    }
+}));
+
+app.use(express.json());
+app.use(cookieParser());
+app.set('view engine', 'ejs');
+
+// Swagger configuration
+const swaggerOptions = {
+    definition: {
+        openapi: "3.0.0",
+        info: {
+            title: "BACKEND ",
+            version: "1.0.0",
+            description: "API documentation for My Project",
+        },
+        servers: [
+            {
+                url: `http://localhost:${port}`,
+            },
+        ],
+    },
+    apis: ["./router/*.js"],
+};
+
+const swaggerDocs = swaggerJsdoc(swaggerOptions);
+
+// Swagger UI setup
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocs));
+
+// Sample route
+app.get("/", (req, res) => {
+    res.json({
+        "demo": {
+            "success": true,
+            "msg": "Welcome to My Project!!!",
+            "msg2": "This is made by LINH"
+        }
+    });
+});
+
+// API routes
+app.use("/api", router);
+
+// Frontend
+app.use("/", frontend);
+
+// Start server
+app.listen(port, "0.0.0.0", () => {
+    logger.info(`Server running at http://localhost:${port}`);
+});
+
+// Example of manual logging with Winston
+app.use((err, req, res, next) => {
+    logger.error(`Error: ${err.message}`);
+    res.status(500).send('Something went wrong!');
+});
