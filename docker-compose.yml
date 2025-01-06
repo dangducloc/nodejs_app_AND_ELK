@@ -9,27 +9,20 @@ services:
       - "9200:9200"
     environment:
       - discovery.type=single-node
-      - ELASTIC_USERNAME=elastic # Default username
-      - ELASTIC_PASSWORD=linh123
-      - xpack.security.enabled=true # Enable security features
-    volumes:
-      - elasticsearch_data:/usr/share/elasticsearch/data
-    healthcheck:
-      test: [ "CMD-SHELL", "curl -f http://localhost:9200 || exit 1" ]
-      interval: 10s
-      retries: 5
+    # healthcheck:
+    #   test: [ "CMD-SHELL", "curl -f http://localhost:9200 || exit 1" ]
+    #   interval: 10s
+    #   retries: 5
 
   kibana:
     container_name: kibana
     image: docker.elastic.co/kibana/kibana:7.15.0
     ports:
       - "5601:5601"
-    environment:
-      - ELASTICSEARCH_URL=http://elasticsearch:9200
-      - ELASTIC_USERNAME=elastic # Default username
-      - ELASTIC_PASSWORD=linh123
     depends_on:
       - elasticsearch
+    # environment:
+    #   - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
 
   filebeat:
     container_name: filebeat
@@ -38,11 +31,6 @@ services:
     command: filebeat -e -strict.perms=false
     volumes:
       - ./logs:/app/logs
-      - /var/lib/docker/containers:/var/lib/docker/containers:ro
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-    environment:
-      - ELASTIC_USERNAME=elastic
-      - ELASTIC_PASSWORD=linh123
     depends_on:
       - elasticsearch
       - kibana
@@ -74,8 +62,8 @@ services:
       - MYSQL_DATABASE=LINUS_OSS
       - MYSQL_ALLOW_EMPTY_PASSWORD=1
     volumes:
-      - "./SQL:/docker-entrypoint-initdb.d"
-      - mysql_data:/var/lib/mysql
+      - "./SQL:/docker-entrypoint-initdb.d" # For initializing the database
+      - mysql_data:/var/lib/mysql # Persistent data storage
     ports:
       - "3306:3306"
 
