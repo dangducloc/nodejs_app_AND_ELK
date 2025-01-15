@@ -20,5 +20,5 @@ filebeat.inputs:
     message_key: "message"
 
 output.elasticsearch:
-  hosts: ["elasticsearch:9200"] # Ensure HTTP protocol is specified
-  index: "dacn1_web" # Dynamic index naming
+  hosts: ["elasticsearch:9200"] 
+  index: "dacn1_web" 
