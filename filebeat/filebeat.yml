@@ -1,3 +1,4 @@
+#Gonna change this file to match with logstach
 name: "DACN1-filebeat"
 logging.metrics.enabled: false
 xpack.security.enabled: false

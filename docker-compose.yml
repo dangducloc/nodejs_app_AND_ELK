@@ -18,6 +18,8 @@ services:
     depends_on:
       - elasticsearch
 
+  logstach: #define things here
+
   filebeat:
     container_name: filebeat
     build:
