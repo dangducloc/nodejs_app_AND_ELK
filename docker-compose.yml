@@ -18,7 +18,10 @@ services:
     depends_on:
       - elasticsearch
 
-  logstach: #define things here
+  logstash:
+    #define things here
+    container_name: logstash
+    #putting things in here
 
   filebeat:
     container_name: filebeat

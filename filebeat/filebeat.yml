@@ -21,5 +21,6 @@ filebeat.inputs:
     message_key: "message"
 
 output.elasticsearch:
-  hosts: ["elasticsearch:9200"] 
+  hosts: ["logstash:"]
+  # hosts: ["elasticsearch:9200"] 
   index: "dacn1_web" 
