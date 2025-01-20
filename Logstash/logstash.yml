@@ -1,3 +1,8 @@
-http.host: 0.0.0.0
+http.host: "0.0.0.0"
+path.config: /usr/share/logstash/pipeline
+config.reload.automatic: true
+xpack.monitoring.enabled: false
+log.level: info
 
-node.name: logstash
+xpack.monitoring.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
