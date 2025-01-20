@@ -3,7 +3,7 @@ const { combine, timestamp, json } = format;
 
 // Winston logger configuration for JSON logging
 const logger = createLogger({
-    level: 'info', // Log level: error, warn, info, http, verbose, debug, silly
+    level: 'info',
     format: combine(
         timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }), // Add timestamps
         json() // Format logs as JSON

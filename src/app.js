@@ -13,11 +13,9 @@ const port = process.env.PORT || 3000;
 app.use(morgan('combined', {
     stream: {
         write: (message) => {
-            logger.info({
-                message: message.trim(), // Trim the raw Morgan message
-                timestamp: new Date().toISOString(),
-                type: "HTTP_LOG" // Add a custom field to differentiate logs
-            });
+            logger.info(
+                message.trim(), // Trim the raw Morgan message
+            );
         }
     }
 }));

@@ -5,16 +5,35 @@ services:
   elasticsearch:
     container_name: elasticsearch
     image: docker.elastic.co/elasticsearch/elasticsearch:7.15.0
-    ports:
-      - "9200:9200"
     environment:
       - discovery.type=single-node
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m" # Memory management
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    ports:
+      - "9200:9200"
 
   kibana:
     container_name: kibana
     image: docker.elastic.co/kibana/kibana:7.15.0
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    depends_on:
+      - elasticsearch
     ports:
       - "5601:5601"
+
+  logstash:
+    container_name: logstash
+    image: docker.elastic.co/logstash/logstash:7.15.0
+    ports:
+      - "5044:5044" # Port for Filebeat to send logs
+      - "9600:9600" # Monitoring API
+    volumes:
+      - ./Logstash/pipeline:/usr/share/logstash/pipeline:ro
+      - ./Logstash/logstash.yml:/usr/share/logstash/config/logstash.yml:ro
+    environment:
+      - LS_JAVA_OPTS=-Xms256m -Xmx256m
     depends_on:
       - elasticsearch
 
@@ -25,7 +44,9 @@ services:
     command: filebeat -e -strict.perms=false
     volumes:
       - ./logs:/app/logs
+      - ./filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
     depends_on:
+      - logstash
       - elasticsearch
       - kibana
 
@@ -45,16 +66,15 @@ services:
       - MYSQL_PASSWORD=linh
       - MYSQL_DATABASE=LINUS_OSS
     volumes:
-      - ./logs:/app/logs/
+      - ./logs:/app/logs
 
   mysql:
     container_name: DACN1_db
-    image: mysql:8.0
+    image: mysql:5.7
     command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8 --collation-server=utf8_unicode_ci
     environment:
       - MYSQL_ROOT_PASSWORD=linh
       - MYSQL_DATABASE=LINUS_OSS
-      - MYSQL_ALLOW_EMPTY_PASSWORD=1
     volumes:
       - "./SQL:/docker-entrypoint-initdb.d"
       - mysql_data:/var/lib/mysql
