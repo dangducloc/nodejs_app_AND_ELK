@@ -2,6 +2,7 @@ version: '3.8'
 
 services:
 
+#gonna set environment variables for the services so can add the auth
   elasticsearch:
     container_name: elasticsearch
     image: docker.elastic.co/elasticsearch/elasticsearch:7.15.0

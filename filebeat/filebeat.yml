@@ -1,3 +1,4 @@
+#gonna adding things to this
 filebeat.inputs:
   - type: log
     enabled: true
