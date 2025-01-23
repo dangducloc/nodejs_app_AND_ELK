@@ -68,6 +68,7 @@ services:
       - MYSQL_DATABASE=LINUS_OSS
     volumes:
       - ./logs:/app/logs
+      - ./src:/app/
 
   mysql:
     container_name: DACN1_db
