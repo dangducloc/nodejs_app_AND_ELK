@@ -1,3 +1,4 @@
+# maybe gonna adding things to this
 http.host: "0.0.0.0"
 path.config: /usr/share/logstash/pipeline
 config.reload.automatic: true
@@ -6,3 +7,4 @@ log.level: info
 
 xpack.monitoring.elasticsearch:
   hosts: ["http://elasticsearch:9200"]
+  
