@@ -4,17 +4,19 @@ services:
 
 #gonna set environment variables for the services so can add the auth
   elasticsearch:
+    restart: always
     container_name: elasticsearch
     image: docker.elastic.co/elasticsearch/elasticsearch:7.15.0
     environment:
       - discovery.type=single-node
-      - "ES_JAVA_OPTS=-Xms512m -Xmx512m" # Memory management
+      - "ES_JAVA_OPTS=-Xms1g -Xmx1g" # Memory management
     volumes:
       - elasticsearch_data:/usr/share/elasticsearch/data
     ports:
       - "9200:9200"
 
   kibana:
+    restart: always
     container_name: kibana
     image: docker.elastic.co/kibana/kibana:7.15.0
     environment:
@@ -25,6 +27,7 @@ services:
       - "5601:5601"
 
   logstash:
+    restart: always
     container_name: logstash
     image: docker.elastic.co/logstash/logstash:7.15.0
     ports:
@@ -39,6 +42,7 @@ services:
       - elasticsearch
 
   filebeat:
+    restart: always
     container_name: filebeat
     build:
       context: ./filebeat
@@ -52,6 +56,7 @@ services:
       - kibana
 
   dacn1_web:
+    restart: always
     container_name: dacn1_web
     build:
       context: ./src
@@ -68,6 +73,7 @@ services:
       - MYSQL_DATABASE=LINUS_OSS
     volumes:
       - ./logs:/app/logs
+      - ./src:/app/
 
   mysql:
     container_name: DACN1_db
