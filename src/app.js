@@ -20,6 +20,10 @@ app.use(morgan(':remote-addr :method :url :status :response-time ms - :res[conte
         }
     }
 }));
+app.use((req, res, next) => {
+    res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
+    next();
+});
 
 app.use(express.json());
 app.use(cookieParser());
