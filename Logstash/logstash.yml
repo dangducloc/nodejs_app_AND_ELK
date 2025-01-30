@@ -10,12 +10,12 @@ config.reload.interval: 10s
 
 log.level: info  
 
-xpack.monitoring.enabled: false #for smaller setups
-
-
+xpack.monitoring.enabled: true
 xpack.monitoring.elasticsearch:
-  hosts: 
-    - "http://elasticsearch:9200"  # Elasticsearch monitoring endpoint
+  hosts: ["http://elasticsearch:9200"] # Elasticsearch monitoring endpoint
+  username: "elastic"
+  password: "linh"
+
 
 
 pipeline.batch.delay: 50  # Reduce batch delay to 50ms 

@@ -10,6 +10,8 @@ services:
     environment:
       - discovery.type=single-node
       - "ES_JAVA_OPTS=-Xms1g -Xmx1g" # Memory management
+      - ELASTIC_PASSWORD=linh  
+      - xpack.security.enabled=true
     volumes:
       - elasticsearch_data:/usr/share/elasticsearch/data
     ports:
@@ -21,6 +23,9 @@ services:
     image: docker.elastic.co/kibana/kibana:7.15.0
     environment:
       - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - ELASTICSEARCH_USERNAME=elastic
+      - ELASTICSEARCH_PASSWORD=linh
+      - xpack.security.enabled=true
     depends_on:
       - elasticsearch
     ports:
