@@ -10,15 +10,20 @@ const logger = require('./utils/logger'); // Import Winston logger
 const app = express();
 const port = process.env.PORT || 3000;
 
-app.use(morgan('combined', {
+morgan.token('body', (req) => JSON.stringify(req.body));
+
+
+app.use(morgan(':remote-addr :method :url :status :response-time ms - :res[content-length] - Body: :body', {
     stream: {
         write: (message) => {
-            logger.info(
-                message.trim(), // Trim the raw Morgan message
-            );
+            logger.info(message.trim());
         }
     }
 }));
+app.use((req, res, next) => {
+    res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
+    next();
+});
 
 app.use(express.json());
 app.use(cookieParser());

@@ -1,15 +1,15 @@
-#gonna adding things to this
+# Filebeat Inputs Configuration
 filebeat.inputs:
   - type: log
+    scan_frequency: 1s  # Check for new logs every 1 seconds
     enabled: true
     paths:
       - /app/logs/*.log 
     fields:
       type: HTTP_LOG 
     fields_under_root: true  
-    multiline.pattern: '^%{YEAR}-%{MONTHNUM}-%{MONTHDAY}'  #(optional)
-    multiline.negate: true
-    multiline.match: after
 
 output.logstash:
-  hosts: ["logstash:5044"]
+  # Logstash hosts
+  hosts: 
+    - "logstash:5044"
