@@ -4,7 +4,7 @@ services:
 
 #gonna set environment variables for the services so can add the auth
   elasticsearch:
-    # restart: always
+    restart: always
     container_name: elasticsearch
     image: docker.elastic.co/elasticsearch/elasticsearch:7.15.0
     environment:
@@ -18,7 +18,7 @@ services:
       - "9200:9200"
 
   kibana:
-    # restart: always
+    restart: always
     container_name: kibana
     image: docker.elastic.co/kibana/kibana:7.15.0
     environment:
@@ -32,7 +32,7 @@ services:
       - "5601:5601"
 
   logstash:
-    # restart: always
+    restart: always
     container_name: logstash
     image: docker.elastic.co/logstash/logstash:7.15.0
     ports:
@@ -47,13 +47,13 @@ services:
       - elasticsearch
 
   filebeat:
-    # restart: always
+    restart: always
     container_name: filebeat
     build:
       context: ./filebeat
     command: filebeat -e -strict.perms=false
     volumes:
-      - ./logs:/app/logs
+      - ./src/logs:/app/logs
       - ./filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
     depends_on:
       - logstash
@@ -77,11 +77,11 @@ services:
       - MYSQL_PASSWORD=linh
       - MYSQL_DATABASE=LINUS_OSS
     volumes:
-      - ./logs:/app/logs
+      - ./src/logs:/app/logs
       - ./src:/app/
 
   mysql:
-    # restart: always
+    restart: always
     container_name: DACN1_db
     image: mysql:5.7
     command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8 --collation-server=utf8_unicode_ci

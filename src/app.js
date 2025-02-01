@@ -13,7 +13,7 @@ const port = process.env.PORT || 3000;
 morgan.token('body', (req) => JSON.stringify(req.body));
 
 
-app.use(morgan(':remote-addr :method :url :status :response-time ms - :res[content-length] - Body: :body', {
+app.use(morgan(':remote-addr :method :url :status :response-time ms - :res[content-length] - Agent: :user-agent - Body: :body', {
     stream: {
         write: (message) => {
             logger.info(message.trim());
