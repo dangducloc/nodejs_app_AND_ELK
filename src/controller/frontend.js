@@ -1,3 +1,4 @@
+require("dotenv").config();
 const checkCookie = require("./checkCookie");
 const path = require('path');
 const fs = require('fs');
@@ -13,9 +14,9 @@ exports.imgs = async (req, res) => {
     }
 
 };
-
+const port = process.env.PORT;
 exports.index = async (req, res) => {
-    const api = "http://localhost:3000/api/getCakes";
+    const api = `http://localhost:${port}/api/getCakes`;
     const response = await fetch(api);
     const foods = await response.json();
     const check = checkCookie(req, req);
@@ -38,11 +39,11 @@ exports.detail = async (req, res) => {
     const check = checkCookie(req, req);
     if (check.success == true) {
 
-        const api1 = `http://localhost:3000/api/cake/${id}`;
+        const api1 = `http://localhost:${port}/api/cake/${id}`;
         const raw_food = await fetch(api1);
         const food = await raw_food.json();
 
-        const raw_comments = await fetch(`http://localhost:3000/api/comments/${id}`, {
+        const raw_comments = await fetch(`http://localhost:${port}/api/comments/${id}`, {
             method: 'GET', // You can use 'GET' explicitly or leave it out since it's the default
             headers: {
                 'Content-Type': 'application/json',
@@ -62,7 +63,7 @@ exports.detail = async (req, res) => {
 exports.carts = async (req, res) => {
     const check = checkCookie(req, req);
     if (check.success == true) {
-        const raw_carts = await fetch(`http://localhost:3000/api/cart`, {
+        const raw_carts = await fetch(`http://localhost:${port}/api/cart`, {
             method: 'GET', // You can use 'GET' explicitly or leave it out since it's the default
             headers: {
                 'Content-Type': 'application/json',
@@ -97,7 +98,7 @@ exports.dashboard = async (req, res) => {
     const check = checkCookie(req, req);
     if (check.success) {
         if (check.user.role === "admin") {
-            const api = "http://localhost:3000/api/getCakes";
+            const api = `http://localhost:${port}/api/getCakes`;
             const response = await fetch(api);
             const foods = await response.json();
             return res.render("dashboard", { foods });
@@ -112,7 +113,7 @@ exports.admin_comments = async (req, res) => {
     const check = checkCookie(req, req);
     if (check.success) {
         if (check.user.role === "admin") {
-            const api = "http://localhost:3000/api/getCakes";
+            const api = `http://localhost:${port}/api/getCakes`;
             const response = await fetch(api);
             const foods = await response.json();
             return res.render("comments", { foods });
@@ -128,7 +129,7 @@ exports.admin_comments_detail = async (req, res) => {
     if (check.success) {
         const { id } = req.params;
 
-        const raw_comments = await fetch(`http://localhost:3000/api/comments/${id}`, {
+        const raw_comments = await fetch(`http://localhost:${port}/api/comments/${id}`, {
             method: 'GET', // You can use 'GET' explicitly or leave it out since it's the default
             headers: {
                 'Content-Type': 'application/json',
@@ -152,7 +153,7 @@ exports.admin_users = async (req, res) => {
     const check = checkCookie(req, req);
     if (check.success) {
         if (check.user.role === "admin") {
-            const api = "http://localhost:3000/api/admin/getUsers";
+            const api = `http://localhost:${port}/api/admin/getUsers`;
             const response = await fetch(api, {
                 method: 'GET',
                 headers: {
