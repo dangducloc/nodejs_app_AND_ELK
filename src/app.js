@@ -8,7 +8,7 @@ const router = require('./router/index');
 const frontend = require('./router/frontend');
 const logger = require('./utils/logger'); // Import Winston logger
 const app = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT;
 
 morgan.token('body', (req) => JSON.stringify(req.body));
 
