@@ -20,4 +20,5 @@ COPY . .
 # Start the application
 CMD ["npm", "run", "server"]
 
-
+# Expose the port the app will run on (this can be after CMD as well)
+EXPOSE 3000 
