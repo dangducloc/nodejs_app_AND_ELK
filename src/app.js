@@ -14,6 +14,7 @@ morgan.token('body', (req) => JSON.stringify(req.body));
 
 
 app.use(morgan(':remote-addr :method :url :status :response-time ms - :res[content-length] - Agent: :user-agent - Body: :body', {
+    skip: (req) => req.method === 'GET' && req.url === '/healthz',  // Bỏ qua log GET /healthz
     stream: {
         write: (message) => {
             logger.info(message.trim());

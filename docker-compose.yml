@@ -33,6 +33,7 @@ services:
       - ELASTICSEARCH_USERNAME=elastic
       - ELASTICSEARCH_PASSWORD=linh
       - xpack.security.enabled=true
+      - monitoring.ui.enabled=false
     depends_on:
       - elasticsearch
     ports:
@@ -66,6 +67,7 @@ services:
     volumes:
       - ./src/logs:/app/logs
       - ./filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - ./nginx/logs:/nginx/logs
     depends_on:
       - logstash
       - elasticsearch
@@ -85,7 +87,9 @@ services:
     volumes:
       # - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./nginx/default.conf:/etc/nginx/templates/conf.d/default.conf.template
-
+      - ./nginx/logs:/var/log/nginx
+      - ./nginx/owasp-crs/rules:/etc/modsecurity.d/owasp-crs/rules
+      
     depends_on:
       - dacn1_web_1
       - dacn1_web_2

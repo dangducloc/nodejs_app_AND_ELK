@@ -1,0 +1,1 @@
+{"level":"error","message":"Error: /app/views/detail.ejs:10\n    8|     <meta name=\"author\" content=\"Devcrud\">\r\n    9|     <title>\r\n >> 10|         <%=food.Food%> | EZ Money\r\n    11|     </title>\r\n    12| \r\n    13|     <%- include('./components/linkcss'); -%>\r\n\nCannot read properties of undefined (reading 'Food')","timestamp":"2025-02-08 14:47:48"}

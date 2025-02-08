@@ -8,6 +8,7 @@ COPY default.conf /etc/nginx/templates/conf.d/default.conf.template
 RUN mkdir -p /etc/nginx/ssl
 COPY ssl/cert.pem /etc/nginx/ssl/cert.pem
 COPY ssl/key.pem /etc/nginx/ssl/key.pem
+RUN chmod -R 777 /etc/modsecurity.d/owasp-crs/rules
 
 # Expose HTTP and HTTPS ports
 EXPOSE 80 443
