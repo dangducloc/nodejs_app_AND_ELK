@@ -5,12 +5,12 @@ FROM owasp/modsecurity-crs:3.3.4-nginx-alpine-202301110601@sha256:46c78b60dff1c3
 COPY default.conf /etc/nginx/templates/conf.d/default.conf.template
 
 # Create SSL directory and copy certificates
-RUN mkdir -p /etc/nginx/ssl
+RUN mkdir -p /etc/nginx/ssl /var/log/modsecurity
 COPY ssl/cert.pem /etc/nginx/ssl/cert.pem
 COPY ssl/key.pem /etc/nginx/ssl/key.pem
-RUN chmod -R 777 /etc/modsecurity.d/owasp-crs/rules
+
+# Ensure correct permissions
+RUN chmod -R 777 /etc/modsecurity.d/owasp-crs/rules 
 
 # Expose HTTP and HTTPS ports
 EXPOSE 80 443
-
-# CMD ["nginx", "-g", "daemon off;"] #no firewall

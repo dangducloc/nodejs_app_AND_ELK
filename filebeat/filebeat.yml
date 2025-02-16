@@ -10,12 +10,21 @@ filebeat.inputs:
     fields_under_root: true  
 
   - type: log
-    scan_frequency: 1s  # Check for new logs every 1 seconds
+    scan_frequency: 1s  
     enabled: true
     paths:
       - /nginx/logs/*.log 
     fields:
       type: NGINX_LOG 
+    fields_under_root: true
+
+  - type: log
+    scan_frequency: 1s  
+    enabled: true
+    paths:
+      - /waf/logs/*.log 
+    fields:
+      type: WAF_LOG 
     fields_under_root: true
 
 output.logstash:

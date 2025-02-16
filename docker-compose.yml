@@ -53,6 +53,8 @@ services:
       - ./Logstash/logstash.yml:/usr/share/logstash/config/logstash.yml:ro
     environment:
       - LS_JAVA_OPTS=-Xms256m -Xmx256m
+      - CHAT_ID=5867140056
+      - BOT_TOKEN=7920179560:AAG0QBHGYX3ARHdjzXZFInbLrsiU483hO3o
     depends_on:
       - elasticsearch
     networks:
@@ -68,6 +70,7 @@ services:
       - ./src/logs:/app/logs
       - ./filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
       - ./nginx/logs:/nginx/logs
+      - ./nginx/owasp/modsecurity-logs:/waf/logs
     depends_on:
       - logstash
       - elasticsearch
@@ -85,16 +88,24 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      # - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./nginx/default.conf:/etc/nginx/templates/conf.d/default.conf.template
-      - ./nginx/logs:/var/log/nginx
+      - ./nginx/logs:/var/log/nginx/
+      - ./nginx/owasp/modsecurity-logs:/var/log/modsecurity
       - ./nginx/owasp-crs/rules:/etc/modsecurity.d/owasp-crs/rules
-      
+    environment:
+      MODSEC_AUDIT_ENGINE: "RelevantOnly"  
+      MODSEC_AUDIT_LOG: "/var/log/modsecurity/audit.log" 
+      MODSEC_AUDIT_LOG_FORMAT: "JSON"  
+      MODSEC_AUDIT_LOG_TYPE: "Serial"  
+      MODSEC_AUDIT_LOG_PARTS: "ABIJDEFHZ"  
+      MODSEC_DEBUG_LOG: "/var/log/modsecurity/debug.log"  
+      MODSEC_DEBUG_LOGLEVEL: "3" 
     depends_on:
       - dacn1_web_1
       - dacn1_web_2
     networks:
       - proxy_network
+
 
   dacn1_web_1:
     restart: unless-stopped
