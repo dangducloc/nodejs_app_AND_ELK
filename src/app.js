@@ -59,7 +59,7 @@ app.get("/", (req, res) => {
         "demo": {
             "success": true,
             "msg": "Welcome to My Project!!!",
-            "msg2": "This is made by LINH"
+            "noti": "This is made by LINH_locdd_22NS033"
         }
     });
 });

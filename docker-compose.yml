@@ -10,12 +10,13 @@ services:
 
   elasticsearch:
     restart: unless-stopped
-    container_name: elasticsearch
+    container_name: elastic
     image: docker.elastic.co/elasticsearch/elasticsearch:7.15.0
     environment:
       - discovery.type=single-node
       - "ES_JAVA_OPTS=-Xms1g -Xmx1g"
       - ELASTIC_PASSWORD=linh  
+      - TZ=Asia/Ho_Chi_Minh
       - xpack.security.enabled=true
     volumes:
       - elasticsearch_data:/usr/share/elasticsearch/data
@@ -26,7 +27,7 @@ services:
 
   kibana:
     restart: unless-stopped
-    container_name: kibana
+    container_name: Kibana
     image: docker.elastic.co/kibana/kibana:7.15.0
     environment:
       - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
@@ -34,6 +35,7 @@ services:
       - ELASTICSEARCH_PASSWORD=linh
       - xpack.security.enabled=true
       - monitoring.ui.enabled=false
+      - TZ=Asia/Ho_Chi_Minh
     depends_on:
       - elasticsearch
     ports:
@@ -43,7 +45,7 @@ services:
 
   logstash:
     restart: unless-stopped
-    container_name: logstash
+    container_name: log_stash
     image: docker.elastic.co/logstash/logstash:7.15.0
     ports:
       - "5044:5044"
@@ -53,8 +55,7 @@ services:
       - ./Logstash/logstash.yml:/usr/share/logstash/config/logstash.yml:ro
     environment:
       - LS_JAVA_OPTS=-Xms256m -Xmx256m
-      - CHAT_ID=5867140056
-      - BOT_TOKEN=7920179560:AAG0QBHGYX3ARHdjzXZFInbLrsiU483hO3o
+      - TZ=Asia/Ho_Chi_Minh
     depends_on:
       - elasticsearch
     networks:
@@ -62,7 +63,7 @@ services:
 
   filebeat:
     restart: unless-stopped
-    container_name: filebeat
+    container_name: file_beat
     build:
       context: ./filebeat
     command: filebeat -e -strict.perms=false
@@ -71,6 +72,8 @@ services:
       - ./filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
       - ./nginx/logs:/nginx/logs
       - ./nginx/owasp/modsecurity-logs:/waf/logs
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
     depends_on:
       - logstash
       - elasticsearch
@@ -93,19 +96,19 @@ services:
       - ./nginx/owasp/modsecurity-logs:/var/log/modsecurity
       - ./nginx/owasp-crs/rules:/etc/modsecurity.d/owasp-crs/rules
     environment:
-      MODSEC_AUDIT_ENGINE: "RelevantOnly"  
-      MODSEC_AUDIT_LOG: "/var/log/modsecurity/audit.log" 
-      MODSEC_AUDIT_LOG_FORMAT: "JSON"  
-      MODSEC_AUDIT_LOG_TYPE: "Serial"  
-      MODSEC_AUDIT_LOG_PARTS: "ABIJDEFHZ"  
-      MODSEC_DEBUG_LOG: "/var/log/modsecurity/debug.log"  
-      MODSEC_DEBUG_LOGLEVEL: "3" 
+      - MODSEC_AUDIT_ENGINE=RelevantOnly
+      - MODSEC_AUDIT_LOG=/var/log/modsecurity/audit.log
+      - MODSEC_AUDIT_LOG_FORMAT=JSON
+      - MODSEC_AUDIT_LOG_TYPE=Serial
+      - MODSEC_AUDIT_LOG_PARTS=ABIJDEFHZ
+      - MODSEC_DEBUG_LOG=/var/log/modsecurity/debug.log
+      - MODSEC_DEBUG_LOGLEVEL=3
+      - TZ=Asia/Ho_Chi_Minh
     depends_on:
       - dacn1_web_1
       - dacn1_web_2
     networks:
       - proxy_network
-
 
   dacn1_web_1:
     restart: unless-stopped
@@ -124,6 +127,7 @@ services:
       - MYSQL_USER=root
       - MYSQL_PASSWORD=linh
       - MYSQL_DATABASE=LINUS_OSS
+      - TZ=Asia/Ho_Chi_Minh
     volumes:
       - ./src/logs:/app/logs
       - ./src:/app/
@@ -148,6 +152,7 @@ services:
       - MYSQL_USER=root
       - MYSQL_PASSWORD=linh
       - MYSQL_DATABASE=LINUS_OSS
+      - TZ=Asia/Ho_Chi_Minh
     volumes:
       - ./src/logs:/app/logs
       - ./src:/app/
@@ -163,6 +168,7 @@ services:
     environment:
       - MYSQL_ROOT_PASSWORD=linh
       - MYSQL_DATABASE=LINUS_OSS
+      - TZ=Asia/Ho_Chi_Minh
     volumes:
       - "./SQL:/docker-entrypoint-initdb.d"
       - mysql_data:/var/lib/mysql

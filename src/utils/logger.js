@@ -1,18 +1,25 @@
 const { createLogger, format, transports } = require('winston');
 const { combine, timestamp, json } = format;
 
-// Winston logger configuration for JSON logging
+const PORT = process.env.PORT || 'default'; // fallback if PORT is not defined
+
 const logger = createLogger({
     level: 'info',
     format: combine(
-        timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }), // Add timestamps
-        json() // Format logs as JSON
+        timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
+        json()
     ),
     transports: [
-        new transports.Console(), // Logs to the console
-        new transports.File({ filename: 'logs/server.log', level: 'info' }), // Logs all info-level logs to file
-        new transports.File({ filename: 'logs/errors.log', level: 'error' }) // Logs errors to a separate file
-    ],
+        new transports.Console(),
+        new transports.File({
+            filename: `logs/server_${PORT}.log`,
+            level: 'info'
+        }),
+        new transports.File({
+            filename: `logs/errors_${PORT}.log`,
+            level: 'error'
+        })
+    ]
 });
 
 module.exports = logger;
